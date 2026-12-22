@@ -144,6 +144,8 @@ const ude_item_map ude_profile_items[] = {
     UDE_ITEM(67, 120, tc.o480p_pbox),
     UDE_ITEM(68, 122, tc.hdmi_ar),
     UDE_ITEM(69, 122, tc.hdmi_pr2x_disable),
+    // ID 100 onwards: local additions, kept clear of upstream IDs
+    UDE_ITEM(100, 122, tc.av1_audio_src),
 };
 
 int write_userdata(uint8_t entry) {

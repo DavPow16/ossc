@@ -81,6 +81,7 @@ static const char* const sl_method_desc[] = { LNG("Multiplication","Multiplicati
 static const char* const sl_type_desc[] = { LNG("Horizontal","ﾖｺ"), LNG("Vertical","ﾀﾃ"), "Horiz. + Vert.", "Custom" };
 static const char* const sl_id_desc[] = { LNG("Top","ｳｴ"), LNG("Bottom","ｼﾀ") };
 static const char* const audio_dw_sampl_desc[] = { LNG("Off (fs = 96kHz)","ｵﾌ (fs = 96kHz)"), "2x  (fs = 48kHz)" };
+static const char* const av1_audio_src_desc[] = { LNG("Default","ﾃﾞﾌｫﾙﾄ"), "AV2", "AV3" };
 static const char* const lt_desc[] = { "Top-left", "Center", "Bottom-right" };
 static const char* const lcd_bl_timeout_desc[] = { "Off", "3s", "10s", "30s" };
 static const char* const osd_enable_desc[] = { "Off", "Full", "Simple" };
@@ -255,6 +256,7 @@ MENU(menu_audio, P99_PROTECT({ \
     { LNG("Swap left/right","ﾋﾀﾞﾘ/ﾐｷﾞｽﾜｯﾌﾟ"),    OPT_AVCONFIG_SELECTION, { .sel = { &tc.audio_swap_lr,  OPT_WRAP, SETTING_ITEM(off_on_desc) } } },
     { "Mono mode",                              OPT_AVCONFIG_SELECTION,  { .sel = { &tc.audio_mono,      OPT_WRAP, SETTING_ITEM(off_on_desc) } } },
     { "Pre-ADC gain",                           OPT_AVCONFIG_NUMVALUE,  { .num = { &tc.audio_gain,     OPT_NOWRAP, 0, AUDIO_GAIN_MAX, aud_db_disp } } },
+    { LNG("AV1 audio source","AV1 ｵﾝｾｲﾆｭｳﾘｮｸ"),    OPT_AVCONFIG_SELECTION, { .sel = { &tc.av1_audio_src,   OPT_WRAP, SETTING_ITEM(av1_audio_src_desc) } } },
 }))
 #define AUDIO_MENU { LNG("Audio options  >","ｵｰﾃﾞｨｵｵﾌﾟｼｮﾝ     >"),                  OPT_SUBMENU,            { .sub = { &menu_audio, NULL, NULL } } },
 

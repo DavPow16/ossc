@@ -52,6 +52,11 @@
 #define AUDIO_GAIN_12DB     24
 #define AUDIO_GAIN_MAX      AUDIO_GAIN_12DB
 
+// Audio source for AV1 video inputs
+#define AV1_AUDIO_SRC_DEFAULT   0   // SCART
+#define AV1_AUDIO_SRC_AV2       1
+#define AV1_AUDIO_SRC_AV3       2
+
 #define L5FMT_1920x1080     0
 #define L5FMT_1600x1200     1
 #define L5FMT_1920x1200     2
@@ -149,6 +154,7 @@ typedef struct {
     alt_u8 audio_swap_lr;
     alt_u8 audio_gain;
     alt_u8 audio_mono;
+    alt_u8 av1_audio_src;
 
     /* TX / extra settings */
     alt_u8 tx_mode;

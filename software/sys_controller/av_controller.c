@@ -88,6 +88,9 @@ avinput_t target_input, last_input;
 
 alt_u8 pcm1862_active;
 
+// PCM1862 input used for AV1 video, indexed by AV1_AUDIO_SRC_*
+static const pcm_input_t av1_audio_inputs[] = {PCM_INPUT4, PCM_INPUT3, PCM_INPUT2};
+
 flash_ctrl_dev flashctrl_dev = {.regs = (volatile gen_flash_if_regs*)INTEL_GENERIC_SERIAL_FLASH_INTERFACE_TOP_0_AVL_CSR_BASE,
                                 .flash_size = 0x0200000};
 
@@ -451,6 +454,12 @@ status_t get_status(tvp_sync_input_t syncinput)
     if (pcm1862_active && (tc.audio_mono != cm.cc.audio_mono)) {
         DisableAudioOutput();
         pcm_set_stereo_mode(tc.audio_mono);
+        SetupAudio(cm.cc.tx_mode);
+    }
+
+    if (pcm1862_active && (tc.av1_audio_src != cm.cc.av1_audio_src) && (cm.avinput >= AV1_RGBs) && (cm.avinput <= AV1_YPBPR)) {
+        DisableAudioOutput();
+        pcm_source_sel(av1_audio_inputs[tc.av1_audio_src]);
         SetupAudio(cm.cc.tx_mode);
     }
 
@@ -1156,6 +1165,10 @@ int main(int argc, char **argv, char **envp)
                 target_ths = THS_STANDBY;
                 target_pcm = PCM_INPUT2;
             }
+
+            // AV1 video can take its audio from another input's jack
+            if ((target_input >= AV1_RGBs) && (target_input <= AV1_YPBPR))
+                target_pcm = av1_audio_inputs[tc.av1_audio_src];
 
             switch (target_input) {
             case AV1_RGBs:
