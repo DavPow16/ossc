@@ -1,0 +1,35 @@
+name: Firmware
+
+on:
+  push:
+    branches: [av1-audio-source]
+    tags: ['v*-av1aud*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the build script compares against upstream tags
+
+      - run: ./scripts/build_release.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware
+          path: output_files/release/*.bin
+          if-no-files-found: error
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" output_files/release/*.bin \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file .github/release_notes.md

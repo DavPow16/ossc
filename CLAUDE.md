@@ -26,6 +26,10 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" -w /w/software/sys_controlle
 - `make OSDLANG=JP` builds the Japanese menu. Run `make clean` when switching languages. `src/menu_sjis.c` and `src/userdata_sjis.c` are generated from the UTF-8 sources, so edit only the originals.
 - `make APP_CFLAGS_DEBUG_LEVEL="-DDEBUG"` enables `printf` over JTAG UART (it is compiled out otherwise).
 
+### Releases
+
+`scripts/build_release.sh` does the build and packaging below in one step (output in `output_files/release/`). `.github/workflows/release.yml` runs it on the fork `DavPow16/ossc` for pushes to `av1-audio-source`, and publishes a GitHub release for tags matching `v*-av1aud*` (notes in `.github/release_notes.md`).
+
 ### Packaging an SD card image without Quartus
 
 While `rtl/`, `ip/` and `sys.qsys` are unchanged from a release, its bitstream (the first 0x50000 bytes after the 512-byte header) can be reused:
